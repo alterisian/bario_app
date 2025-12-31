@@ -1,0 +1,31 @@
+We need to get the next services arriving at a bus stop. 
+
+http://api.ctan.es/v1/Consorcios/4/paradas/55/servicios?horaIni=09-11-2015+11:10
+
+Lets output a DateTime.now into this format. 
+
+horaIni=09-11-2015+11:10
+
+d = DateTime.now
+d.to_s 
+ d.to_s
+=> "2025-12-31T12:23:19+01:00"
+
+output = dd-mm-yyyy+hh:mm 
+
+lets write a new method to transform DateTime.now, to the expected format. 
+
+def datetime_to_andalucia_format
+  d = DateTime.now
+  d.strftime("%d-%m-%Y+%H:%M")
+end
+
+and write some rspec to ensure it works.
+
+RSpec.describe "DateTime formatting" do
+  it "formats DateTime.now to the expected Andalucia format" do
+    travel_to Time.new(2025, 12, 31, 12, 23, 19) do
+      expect(datetime_to_andalucia_format).to eq("31-12-2025+12:23")
+    end
+  end
+end

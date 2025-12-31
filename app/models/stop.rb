@@ -12,7 +12,6 @@ class Stop < ApplicationRecord
 	def fetch_services(region = 4)
 		url = services_url(region)
 
-		# Lazy-require Faraday so views that don't need it won't fail at load time
 		begin
 			require 'faraday' unless defined?(::Faraday)
 		rescue LoadError => e
@@ -20,7 +19,6 @@ class Stop < ApplicationRecord
 			return {}
 		end
 
-		# Use Faraday with sensible timeouts
 		conn = ::Faraday.new(url: url) do |f|
 			f.request :url_encoded
 			f.adapter ::Faraday.default_adapter
@@ -50,21 +48,21 @@ class Stop < ApplicationRecord
 		end
 	end
 
-	# Return a simple HTML-safe string listing the next services for display in views.
-	# This keeps presentation minimal; views can call `stop.fetch_services` directly for richer handling.
+	# Return an Array of upcoming service Hashes for use in views.
+	# - On success: returns an Array (possibly empty) of service Hashes
+	# - If the API call failed or returned an unexpected shape: returns the string 'Error'
 	def get_next_services(region = 4)
-			data = fetch_services(region)
+		data = fetch_services(region)
 
-			# Error returned (e.g., Faraday not available, timeout, non-200, or parse issue)
-			return 'Error' unless data.is_a?(Hash)
+		# If fetch_services returned something other than a Hash, signal an error
+		return 'Error' unless data.is_a?(Hash)
 
-			services = data['services'] || []
-			return 'No services found' if services.empty?
+		# If the response is a Hash but doesn't include a 'services' key, treat as an error
+		return 'Error' unless data.key?('services')
 
-			lines = services.map do |svc|
-				"#{svc['linea'] || svc['idLinea']}: #{svc['servicio']} → #{svc['destino']}"
-			end
+		services = data['services'] || []
 
-			lines.join('<br>').html_safe
+		# Always return an Array for successful responses (empty array means no upcoming services)
+		services
 	end
 end

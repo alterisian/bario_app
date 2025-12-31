@@ -6,42 +6,24 @@
 
   <p>
     <strong>Next Services:</strong>
-    <%= stop.get_next_services %>
-  </p>
-<!-- 
-  <p>
-    <strong>Id nucleo:</strong>
-    <%= stop.id_nucleo %>
-  </p>
-
-  <p>
-    <strong>Id zona:</strong>
-    <%= stop.id_zona %>
-  </p>
-
-  <p>
-    <strong>Latitud:</strong>
-    <%= stop.latitud %>
-  </p>
-
-  <p>
-    <strong>Longitud:</strong>
-    <%= stop.longitud %>
+    <% services = stop.get_next_services %>
+    <% if services == 'Error' %>
+      <em>Error fetching services</em>
+    <% else %>
+      <% if services.empty? %>
+        <em>No upcoming services</em>
+      <% else %>
+        <ul class="services-list">
+          <% services.each do |service| %>
+            <li class="service-item">
+              <div class="service-time"><strong><%= service['servicio'] %></strong></div>
+              <div class="service-name"><%= service['nombre'] %></div>
+              <div class="service-line"><%= service['linea'] || service['idLinea'] %> → <%= service['destino'] %></div>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
   </p>
 
-  <p>
-    <strong>Id municipio:</strong>
-    <%= stop.id_municipio %>
-  </p>
-
-  <p>
-    <strong>Municipio:</strong>
-    <%= stop.municipio %>
-  </p>
-
-  <p>
-    <strong>Nucleo:</strong>
-    <%= stop.nucleo %>
-  </p>
--->
 </div>
