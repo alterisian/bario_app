@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+
+<div style="margin-bottom: 0.75rem;">
+  <%= link_to "All Stops", stops_path, data: { turbo_frame: 'stops-frame', action: 'click->map-link#fit' } %>
+</div>
+
+<%= render @stop %>
+
+<div style="margin-top: 0.75rem;">
+  <%= link_to "All Stops", stops_path, data: { turbo_frame: 'stops-frame', action: 'click->map-link#fit' } %>
+</div>

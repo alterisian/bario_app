@@ -1,0 +1,62 @@
+<%= form_with(model: stop) do |form| %>
+  <% if stop.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(stop.errors.count, "error") %> prohibited this stop from being saved:</h2>
+
+      <ul>
+        <% stop.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :id_parada, style: "display: block" %>
+    <%= form.text_field :id_parada %>
+  </div>
+
+  <div>
+    <%= form.label :id_nucleo, style: "display: block" %>
+    <%= form.number_field :id_nucleo %>
+  </div>
+
+  <div>
+    <%= form.label :id_zona, style: "display: block" %>
+    <%= form.text_field :id_zona %>
+  </div>
+
+  <div>
+    <%= form.label :nombre, style: "display: block" %>
+    <%= form.text_field :nombre %>
+  </div>
+
+  <div>
+    <%= form.label :latitud, style: "display: block" %>
+    <%= form.text_field :latitud %>
+  </div>
+
+  <div>
+    <%= form.label :longitud, style: "display: block" %>
+    <%= form.text_field :longitud %>
+  </div>
+
+  <div>
+    <%= form.label :id_municipio, style: "display: block" %>
+    <%= form.number_field :id_municipio %>
+  </div>
+
+  <div>
+    <%= form.label :municipio, style: "display: block" %>
+    <%= form.text_field :municipio %>
+  </div>
+
+  <div>
+    <%= form.label :nucleo, style: "display: block" %>
+    <%= form.text_field :nucleo %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

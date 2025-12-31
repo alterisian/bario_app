@@ -1,0 +1,19 @@
+<% content_for :title, "Stops" %>
+
+<div class="stops-grid">
+  <div class="stops-header">
+    <h1>Your Barrio Stops</h1>
+    <h3>(<%= output_current_time %>)</h3>
+    <p style="color: green"><%= notice %></p>
+  </div>
+
+  <div class="stops-list">
+    <%= render partial: 'list', locals: { stops: @stops } %>
+  </div>
+
+  <div class="stops-map">
+    <div id="map" data-controller="map" data-map-stops-value='<%= raw(@stops.to_json(only: [:id_parada, :nombre, :latitud, :longitud])) %>' style="width:100%; height:600px; border:1px solid #ccc; border-radius:4px;">
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,79 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://api.ctan.es/v1/Consorcios/4/paradas/619/servicios?horaIni=09-11-2015%2011:10
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.13.4
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 31 Dec 2025 13:23:19 GMT
+      Server:
+      - Apache/2.4.52 (Ubuntu)
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Allow-Headers:
+      - origin, x-requested-with, content-type
+      Access-Control-Allow-Methods:
+      - GET, POST, OPTIONS,DELETE
+      Content-Length:
+      - '74'
+      Content-Type:
+      - application/json
+    body:
+      encoding: UTF-8
+      string: '{"servicios":[],"horaIni":"2015-11-09 11:10","horaFin":"2015-11-09
+        11:25"}'
+  recorded_at: Wed, 31 Dec 2025 13:23:19 GMT
+- request:
+    method: get
+    uri: http://api.ctan.es/v1/Consorcios/4/paradas/619/servicios?horaIni=31-12-2025%2014:33
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.13.4
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 31 Dec 2025 13:33:54 GMT
+      Server:
+      - Apache/2.4.52 (Ubuntu)
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Allow-Headers:
+      - origin, x-requested-with, content-type
+      Access-Control-Allow-Methods:
+      - GET, POST, OPTIONS,DELETE
+      Content-Length:
+      - '412'
+      Content-Type:
+      - application/json
+    body:
+      encoding: UTF-8
+      string: '{"servicios":[{"idParada":"619","idLinea":"89","servicio":"14:33","nombre":"M\u00e1laga-Aeropuerto-Santa
+        Amalia","linea":"M-135","sentido":"1","destino":"Santa Amalia","tipo":"1"},{"idParada":"619","idLinea":"1","servicio":"14:35","nombre":"M\u00e1laga-Torremolinos-Benalm\u00e1dena
+        Costa","linea":"M-110","sentido":"1","destino":"Flatotel","tipo":"1"}],"horaIni":"2025-12-31
+        14:33","horaFin":"2025-12-31 14:48"}'
+  recorded_at: Wed, 31 Dec 2025 13:33:55 GMT
+recorded_with: VCR 6.4.0

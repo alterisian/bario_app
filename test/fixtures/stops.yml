@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  id_parada: MyString
+  id_nucleo: 1
+  id_zona: MyString
+  nombre: MyString
+  latitud: 1.5
+  longitud: 1.5
+  id_municipio: 1
+  municipio: MyString
+  nucleo: MyString
+
+two:
+  id_parada: MyString
+  id_nucleo: 1
+  id_zona: MyString
+  nombre: MyString
+  latitud: 1.5
+  longitud: 1.5
+  id_municipio: 1
+  municipio: MyString
+  nucleo: MyString

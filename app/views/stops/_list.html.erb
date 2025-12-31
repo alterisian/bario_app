@@ -1,0 +1,13 @@
+<turbo-frame id="stops-frame">
+  <div id="stops-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+    <% stops.each do |stop| %>
+      <div class="stop-card" style="border:1px solid #ddd; padding:0.5rem; border-radius:4px;">
+        <strong><%= stop.nombre %></strong>
+        (<%= stop.id_parada %>)
+        <div>
+          <%= link_to 'Stop Services', stop, data: { turbo_frame: 'stops-frame', controller: 'map-link', action: 'click->map-link#center' }, data_map_link_lat: stop.latitud, data_map_link_lng: stop.longitud %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</turbo-frame>
